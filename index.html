@@ -1039,8 +1039,8 @@ a.card__box:hover h3{color:var(--red)}
         <div class="case__films">
           <figure class="film">
             <div class="film__frame">
-              <video muted loop playsinline preload="metadata" poster="/work/ai-videos/skincare-serum-poster.jpg" width="720" height="1280" aria-label="Skincare Serum concept film for DOPE MALAYALI. A golden serum droplet bursts toward camera, macro shots of the glass bottle follow, and the film ends on the branded bottle.">
-                <source src="/work/ai-videos/skincare-serum.mp4" type="video/mp4">
+              <video muted loop playsinline preload="metadata" data-poster-b64="/work/ai-videos/skincare-serum.poster.b64.txt" data-video-b64="/work/ai-videos/skincare-serum.mp4.b64.txt" width="720" height="1280" aria-label="Skincare Serum concept film for DOPE MALAYALI. A golden serum droplet bursts toward camera, macro shots of the glass bottle follow, and the film ends on the branded bottle.">
+                
               </video>
               <button type="button" class="film__sound" aria-pressed="false">Tap for sound</button>
             </div>
@@ -1052,8 +1052,8 @@ a.card__box:hover h3{color:var(--red)}
           </figure>
           <figure class="film">
             <div class="film__frame">
-              <video muted loop playsinline preload="metadata" poster="/work/ai-videos/running-shoe-poster.jpg" width="720" height="1280" aria-label="Running Shoe concept film for DOPE MALAYALI. Knit fibres rush past camera, the shoe lands on a wet neon street, then running and jumping shots show the sole in motion.">
-                <source src="/work/ai-videos/running-shoe.mp4" type="video/mp4">
+              <video muted loop playsinline preload="metadata" data-poster-b64="/work/ai-videos/running-shoe.poster.b64.txt" data-video-b64="/work/ai-videos/running-shoe.mp4.b64.txt" width="720" height="1280" aria-label="Running Shoe concept film for DOPE MALAYALI. Knit fibres rush past camera, the shoe lands on a wet neon street, then running and jumping shots show the sole in motion.">
+                
               </video>
               <button type="button" class="film__sound" aria-pressed="false">Tap for sound</button>
             </div>
@@ -1065,8 +1065,8 @@ a.card__box:hover h3{color:var(--red)}
           </figure>
           <figure class="film">
             <div class="film__frame">
-              <video muted loop playsinline preload="metadata" poster="/work/ai-videos/hoodie-poster.jpg" width="720" height="1280" aria-label="Hoodie concept film for DOPE MALAYALI. Macro shots of fleece and zipper open the film, then the model wearing the charcoal hoodie turns to camera under warm yellow light.">
-                <source src="/work/ai-videos/hoodie.mp4" type="video/mp4">
+              <video muted loop playsinline preload="metadata" data-poster-b64="/work/ai-videos/hoodie.poster.b64.txt" data-video-b64="/work/ai-videos/hoodie.mp4.b64.txt" width="720" height="1280" aria-label="Hoodie concept film for DOPE MALAYALI. Macro shots of fleece and zipper open the film, then the model wearing the charcoal hoodie turns to camera under warm yellow light.">
+                
               </video>
               <button type="button" class="film__sound" aria-pressed="false">Tap for sound</button>
             </div>
@@ -1540,19 +1540,48 @@ tiles.forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.g
 }
 </style>
 <script>
-/* AI video case study: lazy muted loop, tap for sound, respect reduced motion */
+/* AI video case study: self hosted films, lazy muted loop, tap for sound */
 (function(){
-  var films=document.querySelectorAll('.work .film video');
+  var films=[].slice.call(document.querySelectorAll('.work .film video'));
   if(!films.length)return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function decode(text,type){
+    var bin=atob(text.trim()),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes],{type:type}));
+  }
+  function load(v){
+    if(v.dataset.loaded)return v._loadPromise;
+    v.dataset.loaded='1';
+    v._loadPromise=fetch(v.dataset.videoB64).then(function(r){
+      if(!r.ok)throw new Error('film load failed');
+      return r.text();
+    }).then(function(t){
+      v.src=decode(t,'video/mp4');v.load();
+      return v;
+    }).catch(function(){delete v.dataset.loaded;});
+    return v._loadPromise;
+  }
   films.forEach(function(v){
+    if(v.dataset.posterB64){
+      fetch(v.dataset.posterB64).then(function(r){return r.text();})
+      .then(function(t){v.poster=decode(t,'image/jpeg');}).catch(function(){});
+    }
     var btn=v.parentElement.querySelector('.film__sound');
     if(btn){btn.addEventListener('click',function(){
-      v.muted=!v.muted;
-      if(!v.muted){films.forEach(function(o){if(o!==v){o.muted=true;var b=o.parentElement.querySelector('.film__sound');if(b){b.textContent='Tap for sound';b.setAttribute('aria-pressed','false')}}});v.play();}
-      btn.textContent=v.muted?'Tap for sound':'Sound on';
-      btn.setAttribute('aria-pressed',String(!v.muted));
+      load(v).then(function(){
+        v.muted=!v.muted;
+        if(!v.muted){films.forEach(function(o){if(o!==v){o.muted=true;var b=o.parentElement.querySelector('.film__sound');if(b){b.textContent='Tap for sound';b.setAttribute('aria-pressed','false')}}});}
+        v.play().catch(function(){});
+        btn.textContent=v.muted?'Tap for sound':'Sound on';
+        btn.setAttribute('aria-pressed',String(!v.muted));
+      });
     });}
+    v.addEventListener('click',function(){
+      load(v).then(function(){
+        if(v.paused){v.play().catch(function(){});}else{v.pause();}
+      });
+    });
   });
   var caseEl=document.querySelector('.work .case');
   document.querySelectorAll('.work .deck__f button').forEach(function(b){
@@ -1560,16 +1589,12 @@ tiles.forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.g
       if(caseEl)caseEl.hidden=!(b.dataset.f==='all'||b.dataset.f==='ai');
     });
   });
-  films.forEach(function(v){
-    v.addEventListener('click',function(){
-      if(v.paused){v.play().catch(function(){});}else{v.pause();}
-    });
-  });
   if(reduce||!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if(e.isIntersecting){e.target.play().catch(function(){});}
-      else{e.target.pause();}
+      if(e.isIntersecting){
+        load(e.target).then(function(){e.target.play().catch(function(){});});
+      }else{e.target.pause();}
     });
   },{threshold:.2,rootMargin:'0px 0px 12% 0px'});
   films.forEach(function(v){io.observe(v);});

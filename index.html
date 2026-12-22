@@ -664,6 +664,57 @@ a.card__box:hover h3{color:var(--red)}
  .shot-card__img img,.shot-card__go,.shot-card__t::after,.deck__f button::after{transition:none}
 }
 
+
+/* ===== Work v4: Awwwards editorial (projects-awwwards preview) ===== */
+.work{padding:clamp(110px,13vw,200px) var(--gutter)}
+.work .wrap{max-width:1440px}
+.work .deck__head{border-top:1px solid var(--ink);padding-top:18px}
+.aw-meta{display:flex;justify-content:space-between;gap:20px;margin:0 0 clamp(48px,7vw,96px);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.work h2{font-size:clamp(76px,13.5vw,210px);line-height:.84;letter-spacing:-.01em;text-transform:uppercase}
+.work h2 .aw-line{display:block}
+.work h2 .aw-outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.work h2 em{display:block;margin-top:.18em;font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(22px,2.6vw,40px);letter-spacing:0;text-transform:none;color:var(--red)}
+.shelf,.shelves.is-rail .shelf{display:block!important;padding:clamp(72px,9vw,130px) 0}
+.shelf__h,.is-rail .shelf__h{position:static;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:clamp(16px,3vw,44px);margin-bottom:clamp(40px,5vw,72px)}
+.shelf .shelf__t,.is-rail .shelf .shelf__t{margin:0;font-size:clamp(40px,5.4vw,84px);line-height:.9;text-transform:uppercase}
+.shelf__note,.is-rail .shelf__note{margin:0;max-width:24ch;text-align:right}
+.shelf__c,.is-rail .shelf__c{grid-column:2;margin:6px 0 0}
+.shelf__list,.shelf__list--odd,.is-rail .shelf__list,.is-rail .shelf__list--odd{grid-template-columns:repeat(12,1fr);gap:clamp(56px,7vw,110px) clamp(20px,3vw,44px);counter-reset:aw}
+.shelf__list>.shot-card{grid-column:span 6;counter-increment:aw}
+.shelf__list>.shot-card:nth-child(4n+1){grid-column:1/span 7}
+.shelf__list>.shot-card:nth-child(4n+2){grid-column:9/span 4;margin-top:clamp(40px,6vw,96px)}
+.shelf__list>.shot-card:nth-child(4n+3){grid-column:2/span 5}
+.shelf__list>.shot-card:nth-child(4n+4){grid-column:8/span 5;margin-top:clamp(24px,4vw,64px)}
+.shelf__list--odd>.shot-card:first-child{grid-column:1/span 9}
+.shelf__list--odd>.shot-card:first-child .shot-card__img{aspect-ratio:16/9}
+.shot-card__img{aspect-ratio:4/3;box-shadow:none}
+.shelf__list>.shot-card:nth-child(4n+2) .shot-card__img{aspect-ratio:3/4}
+.shelf__list>.shot-card:nth-child(4n+3) .shot-card__img{aspect-ratio:1/1}
+.shot-card__meta::before{content:"(" counter(aw,decimal-leading-zero) ")  ";color:var(--red)}
+.shot-card__t{font-size:clamp(30px,3.2vw,52px);text-transform:uppercase;transition:transform .7s var(--ease)}
+.prem-js .shot-card{opacity:1;transform:none;transition:none}
+.prem-js .shot-card__img{clip-path:inset(0 0 102% 0);transition:clip-path 1.2s var(--ease);transition-delay:var(--d,0ms)}
+.prem-js .shot-card.prem-in .shot-card__img{clip-path:inset(0 0 0 0)}
+.prem-js .shot-card__img img{transform:translateY(var(--py,0px)) scale(1.14);transition:transform 1.4s var(--ease)}
+.prem-js .shot-card.prem-in .shot-card__img img{transform:translateY(var(--py,0px)) scale(1.06)}
+.aw-dot{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),opacity .3s;opacity:0}
+.aw-dot.is-on{opacity:1}.aw-dot.is-big{width:56px;height:56px;opacity:.92}
+@media(hover:hover) and (pointer:fine){
+ .shot-card a:hover .shot-card__img img{transform:translateY(var(--py,0px)) scale(1.12)}
+ .shot-card a:hover .shot-card__t{transform:translateX(14px)}
+}
+@media(max-width:900px){
+ .shelf__h,.is-rail .shelf__h{grid-template-columns:auto 1fr}
+ .shelf__note{text-align:left;grid-column:2}
+ .shelf__list>.shot-card,.shelf__list--odd>.shot-card:first-child{grid-column:1/-1!important;margin-top:0!important}
+ .shelf__list>.shot-card .shot-card__img{aspect-ratio:4/3!important}
+ .aw-meta span:nth-child(2){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .prem-js .shot-card__img{clip-path:none;transition:none}
+ .prem-js .shot-card__img img{transform:none;transition:none}
+ .aw-dot{display:none}
+}
 </style>
 <script src="/ga.js" async></script>
 </head>
@@ -783,7 +834,8 @@ a.card__box:hover h3{color:var(--red)}
 <section class="work" id="work">
   <div class="wrap">
     <div class="deck__head">
-      <h2 data-reveal>Stuff I made <em>(and made up)</em></h2>
+      <p class="aw-meta" aria-hidden="true"><span>Selected work</span><span>2023 — 2026</span><span>17 projects</span></p>
+      <h2 data-reveal><span class="aw-line">Stuff I</span><span class="aw-line aw-outline">made</span> <em>(and made up)</em></h2>
       <p class="deck__hint" data-reveal aria-hidden="true">pick a shelf,<br>or just scroll <svg viewBox="0 0 40 46" width="34" height="40"><path d="M8 3c14 6 22 18 17 34M17 31l8 7 6-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
     </div>
     <div class="shelf__bar">
@@ -1296,6 +1348,25 @@ tiles.forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.g
   if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('prem-in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('prem-in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   items.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+/* v4: subtle cursor dot + image parallax */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var dot=document.createElement('div');dot.className='aw-dot';dot.setAttribute('aria-hidden','true');document.body.appendChild(dot);
+  var x=0,y=0,tx=0,ty=0;
+  addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;dot.classList.add('is-on');
+   dot.classList.toggle('is-big',!!e.target.closest('.work .shot-card a'));},{passive:true});
+  (function loop(){x+=(tx-x)*.16;y+=(ty-y)*.16;dot.style.left=x+'px';dot.style.top=y+'px';requestAnimationFrame(loop);})();
+ }
+ var imgs=[].slice.call(document.querySelectorAll('.work .shot-card__img img')),tick=false;
+ function par(){tick=false;var vh=innerHeight;imgs.forEach(function(im){var r=im.parentElement.getBoundingClientRect();
+  if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/vh;im.style.setProperty('--py',(-p*22).toFixed(1)+'px');});}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});
+ par();
 })();
 </script>
 </body>

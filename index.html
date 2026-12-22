@@ -807,6 +807,7 @@ a.card__box:hover h3{color:var(--red)}
           <h3 class="shelf__t" id="shelf-packaging">Packaging</h3>
           <p class="shelf__note">boxes that sell from the shelf</p>
           <p class="shelf__c">3 projects<span class="shelf__swipe" aria-hidden="true"> · swipe →</span></p>
+          <figure class="shelf__thumb"><img src="/work/category-thumbs/packaging.svg" width="900" height="675" alt="Premium D2C packaging boxes and jars in cream, red, teal and violet on a cream studio background" loading="lazy" decoding="async"></figure>
           <span class="shelf__p" aria-hidden="true"><i></i></span>
         </header>
         <ul class="shelf__list shelf__list--odd">
@@ -849,6 +850,7 @@ a.card__box:hover h3{color:var(--red)}
           <h3 class="shelf__t" id="shelf-identity">Brand identity</h3>
           <p class="shelf__note">marks that hold up small</p>
           <p class="shelf__c">5 projects<span class="shelf__swipe" aria-hidden="true"> · swipe →</span></p>
+          <figure class="shelf__thumb"><img src="/work/category-thumbs/brand-identity.svg" width="900" height="675" alt="Brand identity stationery, cards and colour swatches in red, amber, teal and violet on cream paper" loading="lazy" decoding="async"></figure>
           <span class="shelf__p" aria-hidden="true"><i></i></span>
         </header>
         <ul class="shelf__list shelf__list--odd">
@@ -904,6 +906,7 @@ a.card__box:hover h3{color:var(--red)}
           <h3 class="shelf__t" id="shelf-print">Social &amp; print</h3>
           <p class="shelf__note">made to be scrolled or folded</p>
           <p class="shelf__c">2 projects<span class="shelf__swipe" aria-hidden="true"> · swipe →</span></p>
+          <figure class="shelf__thumb"><img src="/work/category-thumbs/social-print.svg" width="900" height="675" alt="Bold social media and print poster cards with red, amber, teal and violet graphic shapes" loading="lazy" decoding="async"></figure>
           <span class="shelf__p" aria-hidden="true"><i></i></span>
         </header>
         <ul class="shelf__list">
@@ -935,6 +938,7 @@ a.card__box:hover h3{color:var(--red)}
           <h3 class="shelf__t" id="shelf-web">Web, app &amp; listings</h3>
           <p class="shelf__note">screens that have to sell</p>
           <p class="shelf__c">4 projects<span class="shelf__swipe" aria-hidden="true"> · swipe →</span></p>
+          <figure class="shelf__thumb"><img src="/work/category-thumbs/web-listings.svg" width="900" height="675" alt="E-commerce website and mobile app product listing mockups in cream, red, teal and violet" loading="lazy" decoding="async"></figure>
           <span class="shelf__p" aria-hidden="true"><i></i></span>
         </header>
         <ul class="shelf__list">
@@ -986,6 +990,7 @@ a.card__box:hover h3{color:var(--red)}
           <h3 class="shelf__t" id="shelf-ai">AI visuals</h3>
           <p class="shelf__note">shot without a studio</p>
           <p class="shelf__c">3 projects<span class="shelf__swipe" aria-hidden="true"> · swipe →</span></p>
+          <figure class="shelf__thumb"><img src="/work/category-thumbs/ai-visuals.svg" width="900" height="675" alt="Surreal AI product photograph of a blender with red liquid splash, grapes and ice on cream" loading="lazy" decoding="async"></figure>
           <span class="shelf__p" aria-hidden="true"><i></i></span>
         </header>
         <ul class="shelf__list shelf__list--odd">
@@ -1399,5 +1404,14 @@ tiles.forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.g
   });
 })();
 </script>
+
+<style>
+/* v6: generated category thumbnails in shelf headers */
+.work .shelf__thumb{margin:28px 0 0;border-radius:18px;overflow:hidden;outline:2px solid var(--ink);outline-offset:-2px;box-shadow:8px 10px 0 -2px var(--acc),0 24px 40px -28px rgba(23,22,21,.55);transform:rotate(-1.2deg);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.work .shelf__thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.work .shelf:hover .shelf__thumb{transform:rotate(0deg) translateY(-4px)}
+@media(max-width:860px){.work .shelf__thumb{max-width:520px;margin-top:22px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.work .shelf__thumb{transition:none;transform:none}.work .shelf:hover .shelf__thumb{transform:none}}
+</style>
 </body>
 </html>
